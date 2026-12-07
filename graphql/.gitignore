@@ -1,0 +1,4 @@
+# eBay schema file is not committed (see README.md)
+*.graphqls
+*.egg-info/
+build/

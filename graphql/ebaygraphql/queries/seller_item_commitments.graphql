@@ -1,0 +1,57 @@
+# Every field below is checked against eBay's schema file by tests/test_schema.py.
+# Do not add fields without checking them against the schema (no introspection available).
+query SellerItemCommitments($input: ItemCommitmentsInput!) {
+  itemCommitments {
+    sellerItemCommitments(input: $input) {
+      itemCommitments {
+        itemCommitmentId
+        createdAt
+        updatedAt
+        committedMarketplace
+        lineItem {
+          quantity
+          item {
+            itemId
+            itemIdRestReference
+            sku
+          }
+          itemSku {
+            sellerSku
+          }
+          purchaseFlow {
+            __typename
+            ... on Labeled {
+              label
+            }
+          }
+        }
+        state {
+          __typename
+          ... on Labeled {
+            label
+          }
+          ... on ItemCommitmentActive {
+            fundingState {
+              __typename
+              ... on Labeled {
+                label
+              }
+            }
+          }
+        }
+        totals {
+          committedTotal {
+            original {
+              value
+              currency
+            }
+          }
+        }
+      }
+      pagination {
+        nextCursor
+        previousCursor
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[project]
+name = "ebaygraphql"
+version = "0.1.0"
+description = "Hand-written client for the eBay GraphQL API (item commitments)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "requests (>=2.28)",
+  "pydantic (>=2)",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest (>=7.2.1)",
+  "graphql-core (>=3.2,<3.3)",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ebaygraphql"]
+
+[tool.setuptools.package-data]
+ebaygraphql = ["py.typed", "queries/*.graphql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
