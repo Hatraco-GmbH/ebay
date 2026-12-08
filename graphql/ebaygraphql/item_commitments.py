@@ -11,7 +11,9 @@ from typing import Any, Dict, Iterator, Optional
 from .client import EbayGraphQLClient, EbayGraphQLError
 from .models import ItemCommitment, PaginatedItemCommitments
 
-MAX_PAGE_SIZE = 200
+# The schema documents 200 as maximum, but the API rejects more than 100
+# ("PageSize must be between 1 and 100", HTTP 200 with errors, seen 2026-12-08).
+MAX_PAGE_SIZE = 100
 DATE_TYPES = ("CREATED", "UPDATED")
 SORT_FIELDS = ("CREATED_AT", "UPDATED_AT")
 SORT_ORDERS = ("ASC", "DESC")

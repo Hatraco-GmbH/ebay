@@ -36,7 +36,9 @@ for commitment in iter_seller_item_commitments(client, end - timedelta(hours=1),
 ```
 
 Defaults: commitments **updated** in the date range, sorted by `UPDATED_AT` ascending,
-states `Active` and `Locked`, 200 per page. Other states: `include_completed=True` and the like.
+states `Active` and `Locked`, 100 per page. Other states: `include_completed=True` and the like.
+
+The schema allows `maxPageSize` up to 200, but the API rejects anything above 100.
 
 ## Behaviour
 

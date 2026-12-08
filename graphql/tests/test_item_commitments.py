@@ -24,7 +24,7 @@ def run(pages, **kwargs):
 def test_first_page_input_defaults_select_active_and_locked():
     input_ = build_first_page_input(START, END)
     first = input_["itemCommitmentsFirstPage"]
-    assert first["maxPageSize"] == 200
+    assert first["maxPageSize"] == 100
     assert first["filter"]["filter"] == {
         "includeAbandoned": False,
         "includeActive": True,
@@ -53,7 +53,7 @@ def test_first_page_input_converts_to_utc_and_sets_listing():
         {"start": datetime(2026, 12, 1), "end": END},
         {"start": END, "end": START},
         {"start": START, "end": END, "page_size": 0},
-        {"start": START, "end": END, "page_size": 201},
+        {"start": START, "end": END, "page_size": 101},
         {"start": START, "end": END, "date_type": "SOLD"},
         {"start": START, "end": END, "sort_order": "UP"},
     ],

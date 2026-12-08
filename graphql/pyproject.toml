@@ -1,6 +1,6 @@
 [project]
 name = "ebaygraphql"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hand-written client for the eBay GraphQL API (item commitments)"
 readme = "README.md"
 requires-python = ">=3.9"
